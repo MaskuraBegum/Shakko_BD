@@ -1,0 +1,63 @@
+:root{color-scheme:light;--bg:#fff6f8;--panel:#ffffff;--card:#fff0f4;--ink:#4b1d5c;--accent:#c73a6d;--gold:#a34a68;--pink:#ee86ab;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#47164f;--panel:#652469;--card:#652469;--ink:#fff4d6;--accent:#ffc13d;--gold:#ffd873;--pink:#f59bbb}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#47164f;--panel:#652469;--card:#652469;--ink:#fff4d6;--accent:#ffc13d;--gold:#ffd873;--pink:#f59bbb}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Quicksand,system-ui,sans-serif;font-weight:500;overflow-x:hidden}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400}
+.panel{background:color-mix(in srgb,var(--panel) 85%,transparent);border-radius:2.5rem;box-shadow:0 24px 60px -30px rgba(170,60,100,.35)}
+.bunting{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;overflow:hidden}
+.bunting i{flex:1;height:38px;clip-path:polygon(0 0,100% 0,50% 100%)}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}12%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.95)}}
+.hand{font-family:Caveat,cursive}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle,#f7a8c4 5px,transparent 6px) 0 0/130px 150px,radial-gradient(circle,#f3c969 3px,transparent 4px) 60px 40px/170px 130px,radial-gradient(circle,#ffffff 6px,transparent 7px) 20px 90px/150px 190px,radial-gradient(circle at 50% 0,rgba(247,168,196,.35),transparent 60%);opacity:.55}
+.btn{box-shadow:0 8px 24px -10px var(--accent);transition:transform .15s}.btn:active{transform:scale(.94)}
+.btn{background:var(--accent);color:var(--bg);border-radius:999px;padding:.85rem 1.75rem;font-weight:700}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.flip{perspective:900px}.inner{transition:transform .7s;transform-style:preserve-3d}.on .inner{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}.back{transform:rotateY(180deg)}
+.flame{animation:flick .5s infinite alternate}@keyframes flick{to{transform:scale(.85,1.15) rotate(4deg)}}
+.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px) rotate(-4deg)}}
+.confetti{position:fixed;top:-20px;width:9px;height:15px;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+.spark{position:fixed;z-index:60;pointer-events:none;font-style:normal;font-size:28px;animation:spark .9s ease-out both}
+@keyframes spark{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(-50%,-160%) scale(1.3) rotate(40deg);opacity:0}}
+.floaty{position:fixed;bottom:-60px;z-index:-1;font-size:34px;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+.panel{border:3px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.bunting i{transform-origin:top;animation:sway 2.5s ease-in-out infinite alternate}.bunting i:nth-child(even){animation-delay:-1.2s}
+@keyframes sway{to{transform:skewX(9deg)}}
+@media (prefers-reduced-motion:reduce){.floaty,.spark{display:none}}
+.star{position:absolute;border-radius:50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+.milky{position:absolute;left:-25%;top:35%;width:150%;height:30%;transform:rotate(-28deg);filter:blur(22px);background:radial-gradient(ellipse,rgba(190,200,255,.28),rgba(150,120,220,.12) 45%,transparent 70%)}
+.wish{--c:#dce8ff;position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--c),0 0 22px 8px color-mix(in srgb,var(--c) 40%,transparent);animation:twinkle 2.2s ease-in-out infinite}
+.wish::before,.wish::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.wish::after{width:1px;height:40px;background:linear-gradient(transparent,var(--c),transparent)}
+.wish.lit{--c:#ffc45c;animation:none}
+.shoot{position:absolute;top:8%;left:100%;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-25deg);animation:shoot 6s linear infinite}
+@keyframes shoot{0%{left:100%;top:5%;opacity:1}18%,100%{left:-30%;top:65%;opacity:0}}
+@media (prefers-reduced-motion:reduce){.shoot{display:none}}
+.breathe{animation:breathe 3s ease-in-out infinite}@keyframes breathe{50%{transform:translateY(-3px)}}
+.giggle{animation:breathe .35s ease-in-out infinite}
+.drop{animation:drop .9s linear infinite}@keyframes drop{to{transform:translateY(220px)}}
+.bubble{animation:appear .5s both}@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+button:disabled{opacity:.5}
+.blink{animation:blink 3.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{94%,98%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.flash{opacity:0;pointer-events:none;animation:flash .8s ease-out}@keyframes flash{from{opacity:.8}to{opacity:0}}
+.lift{opacity:0;animation:lift 4.5s ease-in infinite}@keyframes lift{10%{opacity:.9}100%{transform:translateY(-240px);opacity:0}}
+.star-svg{animation:twinkle 2.4s ease-in-out infinite}
+.draw{stroke-dasharray:1;animation:draw 2.5s ease-in-out both}@keyframes draw{from{stroke-dashoffset:1}}
+.wave{transform-origin:24px 60px;animation:wave .7s ease-in-out infinite alternate}@keyframes wave{to{transform:rotate(14deg)}}
+
+/* coupon cover that tears in two */
+.tear{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f9b8cf 0 12px,#fbc9da 12px 24px);transition:transform .8s cubic-bezier(.5,0,.8,.4),opacity .5s ease-in .35s}
+.tear-l{clip-path:polygon(0 0,52% 0,47% 14%,54% 28%,46% 43%,53% 57%,47% 72%,54% 86%,49% 100%,0 100%)}
+.tear-r{clip-path:polygon(51.5% 0,100% 0,100% 100%,48.5% 100%,53.5% 86%,46.5% 72%,52.5% 57%,45.5% 43%,53.5% 28%,46.5% 14%)}
+.torn .tear{opacity:0;pointer-events:none}
+.torn .tear-l{transform:translate(-45%,25%) rotate(-22deg)}
+.torn .tear-r{transform:translate(45%,25%) rotate(22deg)}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
