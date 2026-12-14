@@ -82,7 +82,7 @@ Happy Birthday once again, my Shakko. Thank you for existing, and thank you for 
 
 I love you very, very much. Please never forget that.
 
-Forever your Makoo. ❤️`,
+`,
 
   wishes: [
     "May you laugh so hard that your stomach hurts.",
