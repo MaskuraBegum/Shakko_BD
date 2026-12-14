@@ -35,8 +35,8 @@ function Story() {
   };
   const dress = s.pink ? "#ee86ab" : null;
   return (
-    <Section title="How we met" sub="Our little movie. Turn your sound on.">
-      <div className="rounded-3xl overflow-hidden shadow-xl" style={{background:"#fffaf0", color:"#4b1d5c"}}>
+    <Section big title="How we met" sub="Our little movie. Turn your sound on.">
+      <div className="rounded-3xl overflow-hidden shadow-xl sm:grid sm:grid-cols-[1.4fr_1fr] sm:items-center" style={{background:"#fffaf0", color:"#4b1d5c"}}>
         <svg viewBox="0 0 320 220" className="w-full block" style={{background:SKY[s.bg], transition:"background 1s"}} role="img" aria-label={s.text}>
           <g style={{transform:`scale(${[1, 1.05, 1.02][i % 3]})`, transformOrigin:"160px 140px", transition:"transform 3s ease-out"}}>
           {s.bg === "class" && <g><rect x="40" y="14" width="240" height="62" rx="6" fill="#2f6b55" /><text x="160" y="52" textAnchor="middle" fill="#fff" fontSize="18" className="hand">Our classroom</text></g>}
@@ -58,9 +58,9 @@ function Story() {
           {s.say?.map((t, k) => t && <g key={i + "-" + k} className="bubble" style={{animationDelay:`${k*1.4}s`}}><rect x={k ? 170 : 6} y="34" width="144" height="28" rx="14" fill="#fff" /><text x={k ? 242 : 78} y="52" textAnchor="middle" fontSize="12" fontWeight="700" fill="#4b1d5c">{t}</text></g>)}
         </svg>
         <Typed key={i} text={s.text} />
-        <div className="h-2" style={{background:"#ffc13d", width:`${(i+1)/STORY.length*100}%`, transition:"width .5s"}} />
+        <div className="h-2 sm:col-span-2" style={{background:"#ffc13d", width:`${(i+1)/STORY.length*100}%`, transition:"width .5s"}} />
       </div>
-      <div className="mt-6 flex justify-center gap-3">
+      <div className="mt-4 flex justify-center gap-3">
         <button className="btn" disabled={!i} onClick={() => { setPlay(false); setI(i - 1); }} aria-label="Previous scene">⏮</button>
         <button className="btn" onClick={toggle}>{play ? "⏸ Pause" : "▶ Play"}</button>
         <button className="btn" disabled={end} onClick={() => { setPlay(false); setI(i + 1); }} aria-label="Next scene">⏭</button>

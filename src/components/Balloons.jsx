@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Section from "./Section";
 import { CONFIG } from "../config";
 import { confetti } from "../utils/confetti";
@@ -8,7 +9,7 @@ function Balloons() {
   const [last, setLast] = useState(null);
   useEffect(() => {
     if (last === null) return;
-    const t = setTimeout(() => setLast(null), 2600);
+    const t = setTimeout(() => setLast(null), 5500);
     return () => clearTimeout(t);
   }, [last]);
   const colors = ["#5fb3c4", "#ffd27a", "#8fe3cf", "#ee86ab", "#9db4f0", "#ffab8a"];
@@ -31,9 +32,9 @@ function Balloons() {
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="fixed inset-0 z-40 flex items-center justify-center p-8 pointer-events-none">
-        {last !== null && <p key={last} className="hand text-3xl sm:text-4xl rounded-3xl px-8 py-8 max-w-sm shadow-2xl border-4" style={{background:"var(--card)", borderColor:"var(--pink)", animation:"pop 2.6s both"}}>{CONFIG.reasons[last]}</p>}
-      </div>
+      {createPortal(<div aria-live="polite" className="fixed inset-0 z-40 flex items-center justify-center p-8 pointer-events-none">
+        {last !== null && <p key={last} className="hand text-3xl sm:text-4xl rounded-3xl px-8 py-8 max-w-sm shadow-2xl border-4" style={{background:"var(--card)", borderColor:"var(--pink)", animation:"pop 5.5s both"}}>{CONFIG.reasons[last]}</p>}
+      </div>, document.body)}
     </Section>
   );
 }

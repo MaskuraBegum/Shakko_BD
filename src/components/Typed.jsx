@@ -9,7 +9,7 @@ function Typed({ text }) {
     return () => clearTimeout(t);
   }, [n]);
   return (
-    <p aria-label={text} className="hand text-2xl px-5 py-4 min-h-[11rem] sm:min-h-[7rem]">
+    <p aria-label={text} className="hand text-xl leading-snug px-4 py-3 min-h-[7rem]">
       {chars.slice(0, n).join("")}<span className="opacity-0">{chars.slice(n).join("")}</span>
     </p>
   );

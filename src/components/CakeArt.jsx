@@ -37,7 +37,7 @@ const Flower = ({ x, y, k = 1 }) => (
 
 export default function CakeArt({ done }) {
   return (
-    <svg viewBox="0 0 300 310" className="mx-auto block w-full max-w-sm" role="img" aria-label={done ? "Birthday cake with candles blown out" : "Birthday cake with five lit candles"}>
+    <svg viewBox="0 0 300 310" className="mx-auto block w-full" style={{ maxWidth: "min(24rem, 46dvh)" }} role="img" aria-label={done ? "Birthday cake with candles blown out" : "Birthday cake with five lit candles"}>
       {/* candles */}
       {[110, 130, 150, 170, 190].map((x, i) => (
         <g key={x}>

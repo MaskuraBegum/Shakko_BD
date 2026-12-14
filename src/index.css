@@ -58,6 +58,18 @@ button:disabled{opacity:.5}
 .torn .tear-l{transform:translate(-45%,25%) rotate(-22deg)}
 .torn .tear-r{transform:translate(45%,25%) rotate(22deg)}
 
+/* photo wall */
+.wall{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--card) 70%,transparent) 0 26px,transparent 26px 52px)}
+.swing{position:relative;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.peg{position:absolute;left:50%;top:-10px;z-index:2;width:12px;height:30px;margin-left:-6px;border-radius:4px;background:linear-gradient(90deg,#d9a066 0 45%,#8a5a32 45% 55%,#d9a066 55%);box-shadow:0 2px 4px rgba(0,0,0,.25);pointer-events:none}
+
+/* one section per page */
+.page{animation:page .5s ease-out}
+@keyframes page{from{opacity:0}}
+
+.wall .back span{font-size:clamp(.7rem,1.6vw,1.1rem);line-height:1.15}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

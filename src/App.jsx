@@ -3,11 +3,12 @@ import { CONFIG } from "./config";
 import { confetti } from "./utils/confetti";
 import { playTune } from "./utils/audio";
 import Screen from "./components/Screen";
-import Section from "./components/Section";
 import Cake from "./components/Cake";
 import Balloons from "./components/Balloons";
 import Story from "./components/Story";
-import Photo from "./components/Photo";
+import FitPage from "./components/FitPage";
+import UsAlbum from "./components/UsAlbum";
+import PhotoWall from "./components/PhotoWall";
 import CakeGame from "./components/CakeGame";
 import Wheel from "./components/Wheel";
 import Hug from "./components/Hug";
@@ -18,6 +19,7 @@ import Floaties from "./components/Floaties";
 
 function App() {
   const [opened, setOpened] = useState(false);
+  const [page, setPage] = useState(0);
   if (!opened) return (
     <Screen>
       <h1 className="text-4xl sm:text-6xl font-bold">{CONFIG.name}, something arrived for you</h1>
@@ -25,31 +27,39 @@ function App() {
       <p className="hand text-2xl">Turn your sound on, then tap the gift</p>
     </Screen>
   );
-  return (
-    <div>
-      <Floaties />
-      <header className="relative min-h-[85vh] flex flex-col items-center justify-center px-5 text-center">
-        <div className="bunting" aria-hidden="true">{Array.from({length:12}, (_, i) => <i key={i} style={{background:["#ee86ab","#f9b8cf","#e8b85c","#c73a6d"][i%4]}} />)}</div>
-        <div className="text-5xl sm:text-7xl mb-6">🎈🎂🎈</div>
+  const pages = [
+    (
+      <header className="w-full flex flex-col items-center justify-center px-3 pt-10 pb-2 text-center">
+        <div className="text-4xl sm:text-6xl mb-2 mt-10">🎈🎂🎈</div>
         <h1 className="text-5xl sm:text-8xl font-bold leading-tight break-words max-w-full">Happy birthday, {CONFIG.name}</h1>
-        <p className="hand text-2xl sm:text-3xl mt-4" style={{color:"var(--gold)"}}>Different city, same celebration</p>
-        <button className="btn mt-10" onClick={playTune}>Play the tune again</button>
-        <p className="mt-8 bob">Scroll down ↓</p>
+        <p className="hand text-2xl sm:text-3xl mt-2" style={{color:"var(--gold)"}}>Different city, same celebration</p>
+        <PhotoWall />
+        <button className="btn mt-4 sm:mt-8" onClick={playTune}>Play the tune again</button>
       </header>
-      <Cake />
-      <Balloons />
-      <Story />
-      <Section title="Us" sub="Tap a photo to flip it">
-        <div className="grid grid-cols-2 gap-4 sm:gap-8">
-          {CONFIG.photos.map((p, i) => <Photo key={i} p={p} tilt={i % 2 ? 2 : -2} />)}
-        </div>
-      </Section>
-      <CakeGame />
-      <Wheel />
-      <Hug />
-      <Letter />
-      <Coupons />
-      <Sky />
+    ),
+    <Cake />,
+    <Balloons />,
+    <Story />,
+    <UsAlbum />,
+    <CakeGame />,
+    <Wheel />,
+    <Hug />,
+    <Letter />,
+    <Coupons />,
+    <Sky />,
+  ];
+  const last = pages.length - 1;
+  const go = n => setPage(n);
+  return (
+    <div className="fixed inset-0 flex flex-col" style={{paddingTop:"env(safe-area-inset-top, 0px)"}}>
+      <Floaties />
+      {page === 0 && <div className="bunting" aria-hidden="true">{Array.from({length:12}, (_, i) => <i key={i} style={{background:["#ee86ab","#f9b8cf","#e8b85c","#c73a6d"][i%4]}} />)}</div>}
+      <FitPage key={page}>{pages[page]}</FitPage>
+      <nav className="relative z-30 flex items-center justify-center gap-4 px-4 pt-2" style={{paddingBottom:"calc(12px + env(safe-area-inset-bottom, 0px))"}}>
+        <button className={`btn ${page === 0 ? "invisible" : ""}`} onClick={() => go(page - 1)}>← Back</button>
+        <span className="text-sm font-bold tabular-nums w-14 text-center">{page + 1} / {pages.length}</span>
+        <button className="btn" onClick={() => go(page === last ? 0 : page + 1)}>{page === last ? "Start again" : "Next →"}</button>
+      </nav>
     </div>
   );
 }

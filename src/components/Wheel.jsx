@@ -3,7 +3,7 @@ import Section from "./Section";
 import { confetti } from "../utils/confetti";
 
 function Wheel() {
-  const dares = ["Send Makoo a silly selfie 🤪", "Voice note: sing one line 🎤", "Tell Makoo your birthday wish 🌠", "Call Makoo right now 📞", "Share your favourite memory of us 💭", "Makoo owes you a treat 🍰"];
+  const dares = ["Send Makoo a silly selfie 🤪", "Voice note: sing one line 🎤", "Tell Makoo your birthday wish 🌠", "Call Makoo right now 📞", "Share your favourite memory of us 💭", "Visit me in Cumilla and stay for 1 week 🚌", ];
   const [deg, setDeg] = useState(0);
   const [result, setResult] = useState("");
   const [busy, setBusy] = useState(false);

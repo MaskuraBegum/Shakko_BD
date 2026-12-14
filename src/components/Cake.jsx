@@ -6,7 +6,7 @@ import { playTune } from "../utils/audio";
 
 function Cake() {
   const [done, setDone] = useState(false);
-  const [hint, setHint] = useState("Close your eyes, wish, then blow");
+  const [hint, setHint] = useState("Blow the candles");
   const blow = () => { setDone(true); confetti(); playTune(); };
   const listen = async () => {
     try {
@@ -28,7 +28,7 @@ function Cake() {
     } catch (e) { setHint("Mic isn't available here. Use the Blow button."); }
   };
   return (
-    <Section title="Make a wish" sub={done ? "Wish sent. I hope it comes true." : hint}>
+    <Section title="Make a wish" sub={done ? "Make Dua for your wish, May Allah make your wish comes true." : hint}>
       <CakeArt done={done} />
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         {done ? <button className="btn" onClick={() => { setDone(false); setHint("Make another wish"); }}>Light them again</button> : <>

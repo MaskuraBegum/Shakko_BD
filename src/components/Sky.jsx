@@ -20,7 +20,7 @@ function Sky() {
   };
   return (
     <Section title="Same sky, different cities" sub="Tap every star. Each one holds a wish.">
-      <div className="relative h-96 rounded-3xl overflow-hidden" style={{background:"radial-gradient(ellipse at 50% 120%,#1c3563,transparent 60%),linear-gradient(#01030c,#0a1330)"}}>
+      <div className="relative h-[min(24rem,44dvh)] rounded-3xl overflow-hidden" style={{background:"radial-gradient(ellipse at 50% 120%,#1c3563,transparent 60%),linear-gradient(#01030c,#0a1330)"}}>
         <div className="milky" />
         {FIELD.map((f, i) => <i key={i} className="star" style={{left:`${f.x}%`, top:`${f.y}%`, width:f.s, height:f.s, background:f.c, boxShadow:`0 0 ${f.s*3}px ${f.c}`, animationDuration:`${f.d}s`, animationDelay:`-${f.d*f.x/100}s`}} />)}
         <i className="shoot" />
