@@ -20,8 +20,8 @@ export const CONFIG = {
   reasons: [
     "Your laugh has a way of making even my ordinary days better.",
     "You are so, so precious to me.",
-    "You have one of the purest souls I know.",
-    "You somehow make even the most boring days fun.",
+    "I am proud of you, you are doing amazing.",
+    "you have pretty soul and beauty.",
     "Sometimes you struggle, feel lonely, or keep things to yourself. But I hope you always remember that you have me.",
     "There's only one Shakko in this entire world, I love you so much."
   ],

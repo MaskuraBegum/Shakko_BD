@@ -47,9 +47,33 @@ function Story() {
           {s.bg === "cities" && <g>{[0,28,56,84,206,234,262,290].map((x, k) => <rect key={x} x={x} y={120 - (k%3)*25} width="26" height="120" fill="#1f1545" />)}<path d="M55 92Q160 -10 265 92" fill="none" stroke="#ffd873" strokeWidth="3" strokeDasharray="3 9" /><text className="breathe" x="160" y="50" textAnchor="middle" fontSize="24">🤍</text></g>}
           {s.bg === "call" && [22,174].map(x => <rect key={x} x={x} y="70" width="124" height="160" rx="18" fill="#fffaf0" stroke="#4b1d5c" strokeWidth="6" />)}
           {s.bg === "forever" && <g><circle cx="160" cy="110" r="85" fill="#ffb27a" opacity=".55" className="breathe" />{Array.from({length:28}, (_, k) => <circle key={k} className="star-svg" cx={(k*83)%320} cy={(k*37)%100+6} r={1 + k%3*.5} fill="#fff" style={{animationDelay:`-${k*.3}s`}} />)}<path className="draw" pathLength="1" d="M160 72C120 50 105 8 137 10Q154 11 160 29Q166 11 183 10C215 8 200 50 160 72Z" fill="none" stroke="#ffd873" strokeWidth="4" /></g>}
+          {s.bg === "journey" && <g>
+            {[[6,"#8a5a44"],[34,"#8a5a44"],[62,"#8a5a44"],[234,"#7a6aa8"],[262,"#7a6aa8"],[290,"#7a6aa8"]].map(([x, fill], k) => <rect key={x} x={x} y={62 - (k%3 === 1 ? 14 : 0)} width="24" height="160" rx="3" fill={fill} opacity=".35" />)}
+            <text x="70" y="24" textAnchor="middle" fontSize="15" fill="#4b1d5c" className="hand">My university</text>
+            <text x="250" y="24" textAnchor="middle" fontSize="15" fill="#4b1d5c" className="hand">Your university</text>
+            <path d="M160 8V212" stroke="#c73a6d" strokeWidth="2" strokeDasharray="4 7" opacity=".5" />
+            <Girl at={[34,105,"smile",4]} hair="#3a2418" long dress="#5fb3c4" />
+            <Girl at={[286,105,"smile",-4]} hair="#241a3a" dress="#e8b85c" />
+          </g>}
           <Girl at={s.c} hair="#6b3f2a" dress={dress || "#17a589"} />
           <Girl at={s.s} hair="#1f1216" long dress={dress || "#8b4fd6"} />
           <Girl at={s.m} hair="#4a2a20" curly dress={dress || "#ff8a4a"} />
+          {s.bg === "snap" && <g>
+            {[["🤪",0,1],["🥰",1,-1],["😂",2,1],["🍕",3,-1]].map(([face, k, way]) => (
+              <g key={k} className={way > 0 ? "snap-right" : "snap-left"} style={{animationDelay:`${k*.75}s`}}>
+                <rect x={way > 0 ? 88 : 200} y={70 + k*32} width="32" height="38" rx="4" fill="#fff" stroke="#4b1d5c" strokeWidth="2" />
+                <text x={way > 0 ? 104 : 216} y={94 + k*32} textAnchor="middle" fontSize="18">{face}</text>
+              </g>
+            ))}
+            {[55, 265].map(x => <g key={x}><rect x={x - 16} y="168" width="32" height="52" rx="7" fill="#4b1d5c" /><text x={x} y="200" textAnchor="middle" fontSize="17">📸</text></g>)}
+          </g>}
+          {s.bg === "journey" && <g>
+            <path d="M95 172Q160 214 225 172" fill="none" stroke="#c73a6d" strokeWidth="7" strokeLinecap="round" />
+            <path d="M95 172Q160 214 225 172" fill="none" stroke="#f9b8cf" strokeWidth="3" strokeDasharray="4 6" />
+            {[95, 225].map(x => <text key={x} className="breathe" x={x} y="178" textAnchor="middle" fontSize="20">💗</text>)}
+            <text className="breathe" x="160" y="200" textAnchor="middle" fontSize="18">🤍</text>
+            {["🍜","🍔","🧋","🍕","🍩","🍛"].map((food, k) => <text key={food} className="breathe" x={[18,48,78,242,272,302][k]} y="212" textAnchor="middle" fontSize="20" style={{animationDelay:`-${k*.5}s`}}>{food}</text>)}
+          </g>}
           {s.bg === "class" && <path d="M0 188h320v32H0Z" fill="#a8703f" />}
           {s.bg === "grad" && [112,208].map(x => <g key={x} className="breathe" fill="#2b1b45"><path d={`M${x-32} 90L${x} 78L${x+32} 90L${x} 102Z`} /><path d={`M${x+22} 92v24`} stroke="#ffc13d" strokeWidth="4" /></g>)}
           {["dream","party","call","forever","grad"].includes(s.bg) && Array.from({length:8}, (_, k) => <text key={i + "h" + k} className="lift" x={(k*43)%300+10} y="235" fontSize={12 + k%3*5} style={{animationDelay:`${k*.55}s`}}>{k%2 ? "🤍" : "💛"}</text>)}

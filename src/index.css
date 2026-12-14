@@ -70,6 +70,13 @@ button:disabled{opacity:.5}
 
 .wall .back span{font-size:clamp(.7rem,1.6vw,1.1rem);line-height:1.15}
 
+/* snaps flying between the two phones */
+.snap-right{opacity:0;animation:snap-right 3s ease-in-out infinite}
+.snap-left{opacity:0;animation:snap-left 3s ease-in-out infinite}
+@keyframes snap-right{15%,80%{opacity:1}100%{transform:translateX(100px);opacity:0}}
+@keyframes snap-left{15%,80%{opacity:1}100%{transform:translateX(-100px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.snap-right,.snap-left{opacity:1}}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

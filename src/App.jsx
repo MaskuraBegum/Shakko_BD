@@ -32,7 +32,7 @@ function App() {
       <header className="w-full flex flex-col items-center justify-center px-3 pt-10 pb-2 text-center">
         <div className="text-4xl sm:text-6xl mb-2 mt-10">🎈🎂🎈</div>
         <h1 className="text-5xl sm:text-8xl font-bold leading-tight break-words max-w-full">Happy birthday, {CONFIG.name}</h1>
-        <p className="hand text-2xl sm:text-3xl mt-2" style={{color:"var(--gold)"}}>Different city, same celebration</p>
+        <p className="hand text-2xl sm:text-3xl mt-2" style={{color:"var(--gold)"}}>Sending love from miles away</p>
         <PhotoWall />
         <button className="btn mt-4 sm:mt-8" onClick={playTune}>Play the tune again</button>
       </header>

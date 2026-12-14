@@ -10,11 +10,13 @@ const STORY = [
   { bg:"party", pink:true, say:["","Happy birthday!"], text:"Almost two months later, on my birthday, you wished me face to face. I was so overwhelmed, so happy.", m:[105,120,"wow",6], s:[215,115,"smile",-6] },
   { bg:"grad", text:"We made up, and time flew. One day we graduated from high school together, two girls with big dreams.", m:[112,122,"laugh",4], s:[208,122,"laugh",-4] },
   { bg:"morning", text:"Different colleges couldn't stop you. You chose the early morning English batch just to meet me. We had so little time, but you made room for me in yours.", m:[105,120,"wow",6], s:[215,115,"smile",-6] },
+  { bg:"snap", say:["Snap! 📸","Snap back! 🤪"], text:"Then I stepped into the social media world for the first time, with Snapchat, to talk to you. We sent each other so many snaps, and it was so much fun. 👻", m:[55,125,"laugh",5], s:[265,120,"laugh",-5] },
   { bg:"cities", text:"Then we left for different cities, chasing our dreams. The map put distance between us, but our hearts never moved.", m:[50,135,"smile",6], s:[270,135,"smile",-6] },
-  { bg:"call", say:["Shundri shackchunni! 👻","Potatu! 🥔"], text:"And still we're together: roasting each other (your shundri shackchunni and your potatu), video calling, and flooding each other with reels. My favourite kind of forever.", m:[84,130,"laugh",4], s:[236,130,"laugh",-4] },
+  { bg:"journey", text:"We were living different journeys: different universities in different cities, exploring different food with new friends. But our hearts stayed connected, like a thick rope that never breaks. 🤍", m:[95,112,"laugh",4], s:[225,112,"laugh",-4] },
+  { bg:"call", say:["Shundri shackchunni! 👻","Potatu! 🥔"], text:"And still we're together: roasting each other, video calling, and flooding each other with reels. My favourite kind of forever.", m:[84,130,"laugh",4], s:[236,130,"laugh",-4] },
   { bg:"dream", text:"I'm so grateful Allah didn't let our friendship crack. When I talk to you, I feel your love and respect. You show me my worth. You are very, very close to my heart. 🤍", m:[125,115,"laugh",4], s:[195,115,"laugh",-4] },
   { bg:"forever", pink:true, text:"Shakko, remember this: I trust you with my whole heart. I love you, not only on birthdays but on every ordinary day. Whatever dream you chase, I'm behind you, cheering the loudest. And when life feels heavy, you never have to carry it alone. Happy birthday, my shundri shackchunni. 🤍 Your potatu, Makoo", m:[136,128,"laugh",4], s:[186,126,"laugh",-4] },
 ];
-const SKY = { class:"#ffeac2", dream:"#e8dcff", window:"#ffd9b3", rain:"#8d93ad", party:"#ffe08a", grad:"#cdeef0", morning:"#ffd6a0", cities:"#3b2a6e", call:"#e8dcff", forever:"#4b2a6e" };
+const SKY = { class:"#ffeac2", dream:"#e8dcff", window:"#ffd9b3", rain:"#8d93ad", party:"#ffe08a", grad:"#cdeef0", morning:"#ffd6a0", cities:"#3b2a6e", snap:"#fff3a6", journey:"#ffe4ee", call:"#e8dcff", forever:"#4b2a6e" };
 
 export { STORY, SKY };
